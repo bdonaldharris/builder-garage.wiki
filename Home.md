@@ -1,1 +1,51 @@
-Welcome to the builder-garage wiki!
+<p align="center">
+  <img src="https://raw.githubusercontent.com/bdonaldharris/builder-garage/main/assets/branding/builder-garage-logo.png" alt="Builder Garage logo: a multitool badge" width="600">
+</p>
+
+# Welcome to the Builder Garage Wiki
+
+Builder Garage is an open-source engineering system for building software responsibly with AI agents. It brings together the practices, standards, roles, and workflows that keep a builder in control of the software their agents help construct.
+
+This wiki is the community's place for practical help: getting started, answers to common questions, and fixes for common problems.
+
+> **This wiki is supplementary.** The authoritative documentation is in the [repository](https://github.com/bdonaldharris/builder-garage). This includes the engineering standards, architecture, governance, and contribution requirements. When the wiki and the repository differ, the repository is correct. Please [let us know](Contributing-to-the-Wiki) so we can fix the wiki.
+
+## What Builder Garage is today
+
+Builder Garage is at its **foundation stage**. Today it provides:
+
+- **Engineering skills.** Reusable procedures for discovery, implementation readiness, implementation, independent review, and pull request integration. They live in [`skills/`](https://github.com/bdonaldharris/builder-garage/tree/main/skills).
+- **An operating model and review contract** that those skills implement. See the [README](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model).
+- **The `garage` command-line tool**, which has three commands: `help`, `init`, and `version`. `garage init` creates a minimal `.garage/config.yaml` in a project.
+
+The CLI does not yet run workflows, configure agents, connect to AI providers, load plugins, or provide remote services. There are no published releases yet, so you build it from source. See the README's [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
+
+## Start here
+
+| Page | What you'll find |
+| --- | --- |
+| [Getting Started](Getting-Started) | Build the `garage` CLI and initialize a project |
+| [FAQ](FAQ) | Common questions about what Builder Garage is and isn't |
+| [Troubleshooting](Troubleshooting) | Messages you may see and what to do about them |
+| [Contributing to the Wiki](Contributing-to-the-Wiki) | How to suggest or request wiki content |
+
+## Authoritative documentation
+
+| Topic | Where it lives |
+| --- | --- |
+| Overview, CLI behavior, operating model | [README](https://github.com/bdonaldharris/builder-garage/blob/main/README.md) |
+| How a change is proposed, reviewed, and merged | [CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md) |
+| Who decides what | [GOVERNANCE.md](https://github.com/bdonaldharris/builder-garage/blob/main/GOVERNANCE.md) |
+| Architectural direction and decisions | [docs/architecture.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/architecture.md) and [ADRs](https://github.com/bdonaldharris/builder-garage/tree/main/docs/adr) |
+| Engineering principles and project history | [docs/principles.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/principles.md) and [docs/history.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/history.md) |
+| Engineering skills | [`skills/`](https://github.com/bdonaldharris/builder-garage/tree/main/skills) |
+| Reporting a vulnerability | [SECURITY.md](https://github.com/bdonaldharris/builder-garage/blob/main/SECURITY.md). Report privately, never in a public issue or on this wiki. |
+
+## Future content
+
+These sections are planned. They will be added once there is verified material to put in them:
+
+- **Tutorials and walkthroughs:** step-by-step guides for the capabilities Builder Garage actually provides.
+- **Practical examples:** real uses of Builder Garage in projects.
+
+If you'd like to see something here, [request it](Contributing-to-the-Wiki).
