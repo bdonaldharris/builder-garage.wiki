@@ -8,11 +8,11 @@ It is an open-source, project-embedded, extensible engineering framework for bui
 
 ### What can I do with it today?
 
-You can use its engineering [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills) and follow its [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model). You can also build the `garage` CLI and run `garage init` to create a minimal project configuration. See [Getting Started](Getting-Started).
+You can use its engineering [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills) and follow its [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model). You can also build the `garage` CLI to configure a project, install the skills for your agent tools, and check the workflow status of an issue or pull request. See [Getting Started](Getting-Started).
 
 ### Does the CLI run agents, workflows, or connect to an AI provider?
 
-No. Today the CLI shows help, reports its version, and initializes `.garage/config.yaml`. It doesn't execute workflows, configure agents, connect to AI providers, load plugins, or provide remote services. See the README's [project status](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#project-status).
+No. Today the CLI creates, validates, shows, and changes a project's `.garage/config.yaml`, installs and verifies the skills and adopted manuals, records private local workflow events, and shows read-only workflow status from GitHub. It doesn't execute workflows, configure agents, connect to AI providers, load plugins, or provide remote services. See the README's [project status](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#project-status).
 
 ### Is there a release I can download?
 
@@ -22,9 +22,9 @@ Not yet. There are no published releases or installation packages, so you [build
 
 No. It is meant to operate from inside the project it serves, alongside that project's repository, issues, and pull requests. See the [architectural direction](https://github.com/bdonaldharris/builder-garage/blob/main/docs/architecture.md).
 
-### What are Workbench, Crew, Inspection, and Shipping?
+### What are Workbench, Crew, Inspection, Shipping, and Manuals?
 
-They are the four shop areas, the framework's conceptual components: skills and procedures, agent roles, review and quality gates, and integration and promotion. They are a conceptual map, not implemented components. See [Inside the Garage](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#inside-the-garage).
+They are the five shop areas, the framework's conceptual components: skills and procedures, agent roles, review and quality gates, integration and promotion, and maintained technical guidance. They are a conceptual map, not implemented components. The one exception is that the `garage` executable carries the manuals and delivers the ones a project adopts to its agent tools. See [Inside the Garage](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#inside-the-garage).
 
 ### What are Agent #1 and Agent #2?
 

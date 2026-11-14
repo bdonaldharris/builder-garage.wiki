@@ -1,6 +1,6 @@
 # Getting Started
 
-This page walks through building the `garage` CLI and initializing a project. It describes the CLI as it exists today. The [README](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#the-garage-cli) is the authoritative reference for its behavior.
+This page walks through building the `garage` CLI, then configuring and checking a project. It describes the CLI as it exists today. The [README](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#the-garage-cli) is the authoritative reference for its behavior.
 
 ## What you need
 
@@ -26,7 +26,7 @@ This produces a `garage` executable in the repository root (`garage.exe` on Wind
 ./garage version
 ```
 
-`garage --help` describes Builder Garage and lists the available commands: `help`, `init`, and `version`. A source build reports:
+`garage --help` describes Builder Garage and lists the available commands: `config`, `help`, `init`, `record`, `skills`, `status`, and `version`. A source build reports:
 
 ```text
 garage version dev
@@ -38,45 +38,73 @@ garage version dev
 
 Run `garage init` from the root of the project you want to initialize. Replace `/path/to/builder-garage/garage` with the path to the executable you built in step 1. The commands in the rest of this page use the same path.
 
+`garage init` writes one file, `.garage/config.yaml`, which records the project's choices. Some choices have no default and are required: when discovery is needed before implementation, and the people who hold three responsibilities, the Workflow Owner, the change acceptor, and the product-intent acceptor. [Project configuration](https://github.com/bdonaldharris/builder-garage/blob/main/docs/configuration.md) describes every setting.
+
+**In a terminal**, `garage init` asks about each choice in plain language, shows each default, and writes nothing until you confirm a summary:
+
 ```sh
 cd /path/to/your/project
 /path/to/builder-garage/garage init
 ```
 
 ```text
-Initialized Builder Garage in /path/to/your/project
-  created .garage/config.yaml (schema version 1)
+This sets up Builder Garage for this project. Each question shows its
+default in brackets; press Enter to accept it. Nothing is written until you
+confirm the summary at the end.
 ```
 
-This creates one file, `.garage/config.yaml`:
-
-```yaml
-# Builder Garage project configuration.
-# Created by "garage init". schema_version identifies the layout of this file.
-schema_version: 1
-```
-
-`schema_version` is the only setting today. `garage init` doesn't modify any other file in your project.
-
-### Running it again
-
-`garage init` won't replace an existing configuration. If you run it a second time, it stops with an error and leaves the file unchanged. See [Troubleshooting](Troubleshooting#configuration-already-exists).
-
-To overwrite the configuration deliberately, use `--force`:
+**In a script, or without a terminal**, give the required choices as flags. For example:
 
 ```sh
-/path/to/builder-garage/garage init --force
+cd /path/to/your/project
+/path/to/builder-garage/garage init --discovery implementer-judgment \
+  --workflow-owner "lead maintainer" --change-acceptor maintainer \
+  --product-intent-acceptor "Workflow Owner"
 ```
 
 ```text
 Initialized Builder Garage in /path/to/your/project
-  overwrote .garage/config.yaml (schema version 1)
+  created .garage/config.yaml (schema version 2)
+Check it with "garage config validate".
 ```
 
-`--force` replaces only `.garage/config.yaml`. Other files in `.garage/` and in your project are left alone.
+Without a terminal, a missing required flag stops `init` before it writes anything; see [Troubleshooting](Troubleshooting#required-configuration-values-are-missing). `garage init --help` lists every flag and its format. `garage init` doesn't modify any other file in your project.
+
+## 4. Check the configuration
+
+```sh
+/path/to/builder-garage/garage config validate
+/path/to/builder-garage/garage config show
+```
+
+`garage config validate` checks the file and reports every problem it finds. On success, it starts with:
+
+```text
+.garage/config.yaml is valid (schema version 2).
+```
+
+`garage config show` lists every setting in plain language, with its name and the default that applies where you made no choice.
+
+### Running init again, and changing settings
+
+Running `garage init` again keeps every value you configured. It adds only settings that are missing, and upgrades an older configuration file in place. On a complete configuration it changes nothing:
+
+```text
+Builder Garage configuration in /path/to/your/project is up to date
+  .garage/config.yaml was not changed
+Check it with "garage config validate".
+```
+
+`garage init` never changes a value you already configured. To change one, use `garage config set`, `unset`, `add`, or `remove`, or edit the file, through your project's normal review process. For example:
+
+```sh
+/path/to/builder-garage/garage config set integration-branch main
+```
+
+A change is shown for confirmation before it is written; outside a terminal, add `--yes`. See the README's [Project configuration](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#project-configuration) section.
 
 ## What's next
 
-Initialization is as far as the CLI goes today. Builder Garage's engineering workflows are used through its [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills), and the [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model) explains how they fit together.
+Builder Garage's engineering workflows are used through its [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills), and the [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model) explains how they fit together. `garage skills install` installs them for the agent tools your configuration names; see [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md). The skills read your configuration through `garage config validate`, so an agent needs a `garage` executable on its `PATH`.
 
 To contribute to Builder Garage itself, start with [CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md).

@@ -14,9 +14,9 @@ This wiki is the community's place for practical help: getting started, answers 
 
 Builder Garage is at its **foundation stage**. Today it provides:
 
-- **Engineering skills.** Reusable procedures for discovery, implementation readiness, implementation, independent review, and pull request integration. They live in [`skills/`](https://github.com/bdonaldharris/builder-garage/tree/main/skills).
+- **Engineering skills.** Reusable procedures for discovery, implementation readiness, implementation, independent review, pull request integration, and issue authoring. They live in [`skills/`](https://github.com/bdonaldharris/builder-garage/tree/main/skills).
 - **An operating model and review contract** that those skills implement. See the [README](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model).
-- **The `garage` command-line tool**, which has three commands: `help`, `init`, and `version`. `garage init` creates a minimal `.garage/config.yaml` in a project.
+- **The `garage` command-line tool.** It creates, upgrades, validates, shows, and changes a project's configuration in `.garage/config.yaml`; installs and verifies the skills, and the manuals a project adopts, for the project's agent tools; records private, local workflow events; and shows the workflow status of an issue or pull request, read from GitHub. The README's [Capabilities](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#capabilities) table lists each command.
 
 The CLI does not yet run workflows, configure agents, connect to AI providers, load plugins, or provide remote services. There are no published releases yet, so you build it from source. See the README's [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
 
@@ -24,7 +24,7 @@ The CLI does not yet run workflows, configure agents, connect to AI providers, l
 
 | Page | What you'll find |
 | --- | --- |
-| [Getting Started](Getting-Started) | Build the `garage` CLI and initialize a project |
+| [Getting Started](Getting-Started) | Build the `garage` CLI, then configure and check a project |
 | [FAQ](FAQ) | Common questions about what Builder Garage is and isn't |
 | [Troubleshooting](Troubleshooting) | Messages you may see and what to do about them |
 | [Contributing to the Wiki](Contributing-to-the-Wiki) | How to suggest or request wiki content |
