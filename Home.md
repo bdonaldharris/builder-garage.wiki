@@ -18,13 +18,13 @@ Builder Garage is at its **foundation stage**. Today it provides:
 - **An operating model and review contract** that those skills implement. See the [README](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model).
 - **The `garage` command-line tool.** It creates, upgrades, validates, shows, and changes a project's configuration in `.garage/config.yaml`; installs and verifies the skills, and the manuals a project adopts, for the project's agent tools; records private, local workflow events; and shows the workflow status of an issue or pull request, read from GitHub. The README's [Capabilities](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#capabilities) table lists each command.
 
-The CLI does not yet run workflows, configure agents, connect to AI providers, load plugins, or provide remote services. There are no published releases yet, so you build it from source. See the README's [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
+The CLI does not yet run workflows, configure agents, connect to AI providers, load plugins, or provide remote services. There are no published releases yet. On macOS and Linux you install it from source with the repository's `install.sh`; on Windows you build it with Go. See the README's [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
 
 ## Start here
 
 | Page | What you'll find |
 | --- | --- |
-| [Getting Started](Getting-Started) | Build the `garage` CLI, then configure and check a project |
+| [Getting Started](Getting-Started) | Install the `garage` CLI, then configure and check a project |
 | [FAQ](FAQ) | Common questions about what Builder Garage is and isn't |
 | [Troubleshooting](Troubleshooting) | Messages you may see and what to do about them |
 | [Contributing to the Wiki](Contributing-to-the-Wiki) | How to suggest or request wiki content |
@@ -35,6 +35,7 @@ The CLI does not yet run workflows, configure agents, connect to AI providers, l
 | --- | --- |
 | Overview, CLI behavior, operating model | [README](https://github.com/bdonaldharris/builder-garage/blob/main/README.md) |
 | How a change is proposed, reviewed, and merged | [CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md) |
+| A walkthrough of your first change | [Your first contribution](https://github.com/bdonaldharris/builder-garage/blob/main/docs/first-contribution.md) |
 | Who decides what | [GOVERNANCE.md](https://github.com/bdonaldharris/builder-garage/blob/main/GOVERNANCE.md) |
 | Architectural direction and decisions | [docs/architecture.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/architecture.md) and [ADRs](https://github.com/bdonaldharris/builder-garage/tree/main/docs/adr) |
 | Engineering principles and project history | [docs/principles.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/principles.md) and [docs/history.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/history.md) |

@@ -1,8 +1,29 @@
 # Troubleshooting
 
-This page covers messages you may see when building or running the `garage` CLI. Each entry describes behavior of the current CLI. Where an entry says to run `garage`, use the path to your executable, as in [Getting Started](Getting-Started#3-initialize-a-project).
+This page covers messages you may see when installing, building, or running the `garage` CLI. Each entry describes behavior of the current CLI. Entries run `garage` by name. If it isn't on your `PATH`, use the path to your executable; see [Getting Started](Getting-Started#2-check-that-it-works).
 
 If your problem isn't listed, [open an issue](https://github.com/bdonaldharris/builder-garage/issues/new/choose). Report security problems privately as described in [SECURITY.md](https://github.com/bdonaldharris/builder-garage/blob/main/SECURITY.md), not in an issue.
+
+## `install.sh` says the install directory is not on your PATH
+
+```text
+/home/you/.local/bin is not on your PATH. To run garage by name, add it to PATH in
+your shell startup file, for example:
+```
+
+**Why:** The installer put `garage` in its install directory, by default `~/.local/bin`, but your shell doesn't search that directory. The installer never edits `PATH` or your shell startup files itself.
+
+**What to do:** Add the line the installer prints to your shell startup file, then open a new terminal. Or run `garage` by its full path. The installation itself succeeded.
+
+## `install.sh` says Go is required
+
+```text
+install.sh: Go 1.27.4 or later is required, and no go command is on PATH. Install Go 1.27.4, then run install.sh again.
+```
+
+**Why:** The installer builds `garage` with the Go version declared in [`go.mod`](https://github.com/bdonaldharris/builder-garage/blob/main/go.mod). It found no `go` command, or one with an older version. It never downloads a Go toolchain, and it installed nothing.
+
+**What to do:** Install the Go version it names, make sure `go` is on your `PATH`, then run `./install.sh` again.
 
 ## Required configuration values are missing
 
@@ -108,12 +129,12 @@ Run 'garage --help' for usage.
 garage version dev
 ```
 
-**Why:** This is expected for a source build. A different version is reported only when one is supplied at build time.
+**Why:** This is expected for a source build, including one installed by `install.sh`. A different version is reported only when one is supplied at build time.
 
-**What to do:** Nothing. To supply a version, see the README's [build instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#build-from-source).
+**What to do:** Nothing. To supply a version, set `VERSION` when you run `install.sh` or `make build`; see the README's [build instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#build-from-source).
 
 ## `go` is not found, or the build reports a Go version problem
 
 **Why:** Building requires a Go toolchain at the version declared in [`go.mod`](https://github.com/bdonaldharris/builder-garage/blob/main/go.mod), currently Go 1.27.4.
 
-**What to do:** Install that version of Go and build again. There are no prebuilt releases yet. Once built, the `garage` executable runs without Go.
+**What to do:** Install that version of Go and build again. There are no prebuilt releases yet. Once built, the `garage` executable runs without Go. If the message came from `install.sh`, see [`install.sh` says Go is required](#installsh-says-go-is-required).

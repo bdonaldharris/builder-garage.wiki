@@ -8,7 +8,7 @@ It is an open-source, project-embedded, extensible engineering framework for bui
 
 ### What can I do with it today?
 
-You can use its engineering [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills) and follow its [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model). You can also build the `garage` CLI to configure a project, install the skills for your agent tools, and check the workflow status of an issue or pull request. See [Getting Started](Getting-Started).
+You can use its engineering [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills) and follow its [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model). You can also install the `garage` CLI to configure a project, install the skills for your agent tools, and check the workflow status of an issue or pull request. See [Getting Started](Getting-Started).
 
 ### Does the CLI run agents, workflows, or connect to an AI provider?
 
@@ -16,7 +16,7 @@ No. Today the CLI creates, validates, shows, and changes a project's `.garage/co
 
 ### Is there a release I can download?
 
-Not yet. There are no published releases or installation packages, so you [build from source](Getting-Started#1-build-the-cli). See the README's [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
+Not yet. There are no published releases or installation packages. On macOS and Linux, the repository's `install.sh` builds `garage` from a checkout and installs it for you; on Windows, you build it with Go. See [Getting Started](Getting-Started#1-install-the-cli) and the README's [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
 
 ### Is Builder Garage a hosted service?
 
@@ -26,9 +26,25 @@ No. It is meant to operate from inside the project it serves, alongside that pro
 
 They are the five shop areas, the framework's conceptual components: skills and procedures, agent roles, review and quality gates, integration and promotion, and maintained technical guidance. They are a conceptual map, not implemented components. The one exception is that the `garage` executable carries the manuals and delivers the ones a project adopts to its agent tools. See [Inside the Garage](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#inside-the-garage).
 
+Several areas now have a guide that explains how to apply their rules. Each guide adds no requirements of its own:
+
+- **Crew:** [Filling Crew roles](https://github.com/bdonaldharris/builder-garage/blob/main/crew/filling-roles.md), for how people and agents fill each role.
+- **Inspection:** the [Gate map](https://github.com/bdonaldharris/builder-garage/blob/main/inspection/gate-map.md), every gate between an issue and a merge, in order.
+- **Shipping:** [Deployment requirements and promotion](https://github.com/bdonaldharris/builder-garage/blob/main/shipping/deployment-requirements.md).
+- **Workbench:** an optional [readiness report template](https://github.com/bdonaldharris/builder-garage/blob/main/skills/implementation-readiness-workflow/templates/readiness-report.md) for planning a change.
+
 ### What are Agent #1 and Agent #2?
 
-They are two distinct agents. Agent #1 implements a change, and Agent #2 independently reviews it. An agent never reviews its own work. See [Agent identity and role boundaries](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#agent-identity-and-role-boundaries).
+They are two positions in the workflow. Agent #1 implements a change, and Agent #2 independently reviews it. Whoever implements a change never reviews it. A person can fill either position, not only an agent. See [Agent identity and role boundaries](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#agent-identity-and-role-boundaries) and [Filling Crew roles](https://github.com/bdonaldharris/builder-garage/blob/main/crew/filling-roles.md).
+
+### How does my own change get independently reviewed?
+
+Before you open a pull request, someone independent of the implementation reviews the change and records the result on the issue. There are two ways to do that:
+
+- **Hold the separation yourself.** Run the implementation and the review in separate sessions in your own workspace, and post both records on the issue.
+- **Ask for commit-stage review.** If you can't run separate sessions, ask on the issue before you start. Someone outside your workspace can then review a commit you push.
+
+[CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md#4-obtain-independent-review) defines both paths, and [Your first contribution](https://github.com/bdonaldharris/builder-garage/blob/main/docs/first-contribution.md#4-implement-and-review-in-separate-execution-contexts) walks through them.
 
 ### Where are the engineering standards?
 
@@ -36,7 +52,7 @@ In the canonical [skills](https://github.com/bdonaldharris/builder-garage/tree/m
 
 ### How do I contribute a change to Builder Garage?
 
-Follow [CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md). Substantive changes start from an [issue](https://github.com/bdonaldharris/builder-garage/issues/new/choose).
+Start with [Your first contribution](https://github.com/bdonaldharris/builder-garage/blob/main/docs/first-contribution.md), a walkthrough of one change from finding an issue to an open pull request. Issues labelled [`good first issue`](https://github.com/bdonaldharris/builder-garage/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) and [`help wanted`](https://github.com/bdonaldharris/builder-garage/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) are open for contributors. Ask on the issue before starting work. [CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md) is the authoritative process, and substantive changes start from an [issue](https://github.com/bdonaldharris/builder-garage/issues/new/choose).
 
 ### How do I suggest something for this wiki?
 
