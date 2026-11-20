@@ -21,9 +21,9 @@ your shell startup file, for example:
 install.sh: Go 1.27.4 or later is required, and no go command is on PATH. Install Go 1.27.4, then run install.sh again.
 ```
 
-**Why:** The installer builds `garage` with the Go version declared in [`go.mod`](https://github.com/bdonaldharris/builder-garage/blob/main/go.mod). It found no `go` command, or one with an older version. It never downloads a Go toolchain, and it installed nothing.
+**Why:** You ran `install.sh` in source-build mode. It builds `garage` with the Go version declared in [`go.mod`](https://github.com/bdonaldharris/builder-garage/blob/main/go.mod). It found no `go` command, or one with an older version. It never downloads a Go toolchain, and it installed nothing.
 
-**What to do:** Install the Go version it names, make sure `go` is on your `PATH`, then run `./install.sh` again.
+**What to do:** Install the Go version it names, make sure `go` is on your `PATH`, then run `./install.sh` again. If you want a published release instead, use the README's [verified release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release); release mode does not need Go.
 
 ## Required configuration values are missing
 
@@ -129,12 +129,12 @@ Run 'garage --help' for usage.
 garage version dev
 ```
 
-**Why:** This is expected for a source build, including one installed by `install.sh`. A different version is reported only when one is supplied at build time.
+**Why:** This is expected for a plain `go build` with no version information. `install.sh` and `make build` derive the version from Git tags when built from a checkout.
 
 **What to do:** Nothing. To supply a version, set `VERSION` when you run `install.sh` or `make build`; see the README's [build instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#build-from-source).
 
 ## `go` is not found, or the build reports a Go version problem
 
-**Why:** Building requires a Go toolchain at the version declared in [`go.mod`](https://github.com/bdonaldharris/builder-garage/blob/main/go.mod), currently Go 1.27.4.
+**Why:** Building from source requires a Go toolchain at the version declared in [`go.mod`](https://github.com/bdonaldharris/builder-garage/blob/main/go.mod), currently Go 1.27.4.
 
-**What to do:** Install that version of Go and build again. There are no prebuilt releases yet. Once built, the `garage` executable runs without Go. If the message came from `install.sh`, see [`install.sh` says Go is required](#installsh-says-go-is-required).
+**What to do:** Install that version of Go and build again. Published releases are also available: on macOS and Linux, use the [verified release installer](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release) or npm; on Windows, [download and verify a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#windows-powershell). If the message came from `install.sh`, see [`install.sh` says Go is required](#installsh-says-go-is-required).

@@ -14,11 +14,11 @@ This wiki is the community's place for practical help: getting started, answers 
 
 Builder Garage is at its **foundation stage**. Today it provides:
 
-- **Engineering skills.** Reusable procedures for discovery, implementation readiness, implementation, independent review, pull request integration, and issue authoring. They live in [`skills/`](https://github.com/bdonaldharris/builder-garage/tree/main/skills).
+- **Engineering skills.** Reusable procedures for discovery, project and prompt authoring, implementation readiness, implementation, independent review, pull-request integration, and issue authoring. They live in [`skills/`](https://github.com/bdonaldharris/builder-garage/tree/main/skills).
 - **An operating model and review contract** that those skills implement. See the [README](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model).
-- **The `garage` command-line tool.** It creates, upgrades, validates, shows, and changes a project's configuration in `.garage/config.yaml`; installs and verifies the skills, and the manuals a project adopts, for the project's agent tools; records private, local workflow events; and shows the workflow status of an issue or pull request, read from GitHub. The README's [Capabilities](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#capabilities) table lists each command.
+- **The `garage` command-line tool.** It creates, upgrades, validates, shows, and changes a project's configuration in `.garage/config.yaml`; installs and verifies skills and adopted manuals; records and reads private, local workflow events; shows issue or pull-request status from GitHub; and checks for a newer release when asked. The README's [Capabilities](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#capabilities) table lists each command.
 
-The CLI does not yet run workflows, configure agents, connect to AI providers, load plugins, or provide remote services. There are no published releases yet. On macOS and Linux you install it from source with the repository's `install.sh`; on Windows you build it with Go. See the README's [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
+The CLI does not yet run workflows, configure agents, connect to AI providers, load plugins, or provide remote services. Published releases include archives with signed checksum manifests for macOS, Linux, and Windows. On macOS and Linux, you can also install with the verified release installer or npm; Linux additionally has `.deb` and `.rpm` packages and a Homebrew cask. Windows does not yet have a native installer or npm package. See the README's [release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release) and [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
 
 ## Start here
 

@@ -4,36 +4,40 @@ This page walks through installing the `garage` CLI, then configuring and checki
 
 ## What you need
 
-- **Git**, to clone the repository.
-- **Go 1.27.4**, the version declared in [`go.mod`](https://github.com/bdonaldharris/builder-garage/blob/main/go.mod). You only need Go to build. The installed `garage` executable runs without Go.
-
-There are no published releases or installation packages yet, so `garage` is always built from source.
+- Choose an installation method below. Installing with npm needs **Node.js 20 or later**. The verified release installer on macOS and Linux needs `curl`, `tar`, and **cosign v3 or later**. Building from source needs Git and **Go 1.27.4**, the version declared in [`go.mod`](https://github.com/bdonaldharris/builder-garage/blob/main/go.mod).
+- The installed `garage` executable runs without Go or Node.js.
 
 ## 1. Install the CLI
 
-**On macOS and Linux**, clone the repository and run the installer:
+### Install a published release
+
+**On macOS and Linux**, npm is one way to install the release:
+
+```sh
+npm install -g @buildergarage/garage
+garage version
+```
+
+Use the full package name, `@buildergarage/garage`; the unscoped npm package `garage` is unrelated. On Linux, you can also use the `.deb` or `.rpm` packages, or the Homebrew cask. The README's [release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release) cover these options and the verified installer for macOS and Linux.
+
+**On Windows**, download and verify a release as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#windows-powershell). Windows executables are not yet Authenticode-signed, and there is no native installer or npm package yet.
+
+### Build from source
+
+On macOS and Linux, clone the repository and run the installer:
 
 ```sh
 git clone https://github.com/bdonaldharris/builder-garage.git
 cd builder-garage
 ./install.sh
+garage version
 ```
 
-```text
-Building garage dev with Go 1.27.4
-```
+This builds with Go and installs `garage` in `~/.local/bin`; use `--install-dir PATH` to choose another location. It never edits shell startup files or `PATH`, and reports how to add the install directory if needed. Re-run `./install.sh` after `git pull` to upgrade. It doesn't install the engineering skills; install those per project, later.
 
-The installer builds `garage` and installs it in `~/.local/bin`. To install it somewhere else, add `--install-dir PATH`.
+On Windows, or to build by hand, run `go build ./cmd/garage` in the clone. This produces `garage.exe` in the repository root; put it somewhere on your `PATH`.
 
-- It never edits your shell startup files or `PATH`. If the install directory isn't on your `PATH`, it says so and shows the line to add.
-- It stops, and installs nothing, if Go 1.27.4 isn't available.
-- It doesn't install the engineering skills. You install those per project, later.
-
-To upgrade, run `git pull` and then `./install.sh` again. It replaces the installed `garage` in place.
-
-**On Windows**, or to build by hand, run `go build ./cmd/garage` in the clone instead. That produces `garage.exe` in the repository root; put it somewhere on your `PATH`.
-
-The README's [Install from source](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-from-source) and [Build by hand](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#build-by-hand) sections are the authoritative instructions.
+The README's [install from source](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-from-source) and [build by hand](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#build-by-hand) sections are the authoritative instructions.
 
 ## 2. Check that it works
 
@@ -42,7 +46,7 @@ garage --help
 garage version
 ```
 
-`garage --help` describes Builder Garage and lists the available commands: `config`, `help`, `init`, `record`, `skills`, `status`, and `version`. A source build reports:
+`garage --help` describes Builder Garage and lists the available commands, including `config`, `history`, `init`, `record`, `skills`, `status`, `update`, and `version`. An installed release reports its release version. A plain `go build` without version information reports:
 
 ```text
 garage version dev

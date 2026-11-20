@@ -8,7 +8,7 @@ It is an open-source, project-embedded, extensible engineering framework for bui
 
 ### What can I do with it today?
 
-You can use its engineering [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills) and follow its [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model). You can also install the `garage` CLI to configure a project, install the skills for your agent tools, and check the workflow status of an issue or pull request. See [Getting Started](Getting-Started).
+You can use its engineering [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills) and follow its [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model). You can also install the `garage` CLI to configure a project, install the skills for your agent tools, check local workflow history, see the workflow status of an issue or pull request, and check for a newer release. See [Getting Started](Getting-Started).
 
 ### Does the CLI run agents, workflows, or connect to an AI provider?
 
@@ -16,7 +16,7 @@ No. Today the CLI creates, validates, shows, and changes a project's `.garage/co
 
 ### Is there a release I can download?
 
-Not yet. There are no published releases or installation packages. On macOS and Linux, the repository's `install.sh` builds `garage` from a checkout and installs it for you; on Windows, you build it with Go. See [Getting Started](Getting-Started#1-install-the-cli) and the README's [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
+Yes. Published releases include archives with signed checksum manifests for macOS, Linux, and Windows. On macOS and Linux, you can install with the verified release installer or npm; Linux also has `.deb` and `.rpm` packages and a Homebrew cask. Windows releases must be verified manually; there is not yet a native installer or npm package, and the executables are not Authenticode-signed. See [Getting Started](Getting-Started#1-install-the-cli), the README's [release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release), and [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md).
 
 ### Is Builder Garage a hosted service?
 
