@@ -18,7 +18,16 @@ npm install -g @buildergarage/garage
 garage version
 ```
 
-Use the full package name, `@buildergarage/garage`; the unscoped npm package `garage` is unrelated. On Linux, you can also use the `.deb` or `.rpm` packages, or the Homebrew cask. The README's [release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release) cover these options and the verified installer for macOS and Linux.
+Use the full package name, `@buildergarage/garage`; the unscoped npm package `garage` is unrelated.
+
+Other ways to install a release on macOS and Linux:
+
+- **The verified release installer**, `install.sh`, which checks the release's signature and checksum before it installs anything. See the README's [release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release).
+- **Homebrew**, from Builder Garage's tap. Use the full cask name, `bdonaldharris/tap/garage`; homebrew/core has an unrelated formula also called `garage`. See [Homebrew](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#homebrew-macos-and-linux).
+- **On Linux, a `.deb` or `.rpm` package.** See [Linux packages](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#linux-packages).
+- **On macOS, a signed, notarized `.pkg` installer**, from `v0.5.0`. See [macOS installer packages](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#macos-installer-packages).
+
+Use one installation method at a time, so that only one `garage` is on your `PATH`.
 
 **On Windows**, download and verify a release as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#windows-powershell). Windows executables are not yet Authenticode-signed, and there is no native installer or npm package yet.
 
@@ -46,7 +55,7 @@ garage --help
 garage version
 ```
 
-`garage --help` describes Builder Garage and lists the available commands, including `config`, `history`, `init`, `record`, `skills`, `status`, `update`, and `version`. An installed release reports its release version. A plain `go build` without version information reports:
+`garage --help` describes Builder Garage and lists the available commands, including `config`, `history`, `init`, `record`, `skills`, `status`, `update`, `version`, and `web`. An installed release reports its release version. A plain `go build` without version information reports:
 
 ```text
 garage version dev
@@ -134,7 +143,26 @@ A change is shown for confirmation before it is written; outside a terminal, add
 
 Builder Garage's engineering workflows are used through its [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills), and the [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model) explains how they fit together.
 
-`garage skills install` installs the skills for the agent tools your configuration names; see [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md). The skills read your configuration through `garage config validate`, so an agent needs `garage` on its `PATH`. The installer in step 1 puts it there.
+### Install the skills for your agent tools
+
+`garage skills install` installs the skills for the agent tools your configuration names. A new configuration names none, so add one first. The supported tools are `claude-code`, `codex`, `copilot-cli`, and `cursor`:
+
+```sh
+garage config add skill-target claude-code
+garage skills install
+garage skills verify
+```
+
+`garage skills verify` checks the installed skills without changing anything. The skills are installed in your agent tool's own skills directory, for your user account, not inside the project. See [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md).
+
+The skills read your configuration through `garage config validate`, so an agent needs `garage` on its `PATH`. The installer in step 1 puts it there.
+
+### Other commands
+
+- `garage status 48` shows the workflow status of issue or pull request #48, read from GitHub. It needs the [`gh`](https://cli.github.com/) command, installed and authenticated. See [Workflow status](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#workflow-status).
+- `garage record` and `garage history list` write and read a private, local note of workflow events. See [Local workflow history](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#local-workflow-history).
+- `garage web` starts a read-only view of the project in your browser, on your own machine only. It prints a local URL and a separate access code; `garage web --open` opens the page for you. Stop it with Ctrl+C.
+- `garage update check` reports whether a newer release exists, and how to update. It installs nothing.
 
 ### Contributing to Builder Garage itself
 

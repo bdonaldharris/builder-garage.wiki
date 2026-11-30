@@ -8,15 +8,23 @@ It is an open-source, project-embedded, extensible engineering framework for bui
 
 ### What can I do with it today?
 
-You can use its engineering [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills) and follow its [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model). You can also install the `garage` CLI to configure a project, install the skills for your agent tools, check local workflow history, see the workflow status of an issue or pull request, and check for a newer release. See [Getting Started](Getting-Started).
+You can use its engineering [skills](https://github.com/bdonaldharris/builder-garage/tree/main/skills) and follow its [operating model](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model). You can also install the `garage` CLI to configure a project, install the skills for your agent tools, check local workflow history, see the workflow status of an issue or pull request, open a read-only local view of the project, and check for a newer release. See [Getting Started](Getting-Started).
 
 ### Does the CLI run agents, workflows, or connect to an AI provider?
 
-No. Today the CLI creates, validates, shows, and changes a project's `.garage/config.yaml`, installs and verifies the skills and adopted manuals, records private local workflow events, and shows read-only workflow status from GitHub. It doesn't execute workflows, configure agents, connect to AI providers, load plugins, or provide remote services. See the README's [project status](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#project-status).
+No. Today the CLI creates, validates, shows, and changes a project's `.garage/config.yaml`, installs and verifies the skills and adopted manuals, records and reads private local workflow events, shows read-only workflow status from GitHub, serves a read-only local view of the project when you start it, and checks for a newer release when asked. It doesn't execute workflows, configure agents, connect to AI providers, load plugins, or provide remote services. See the README's [project status](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#project-status).
 
 ### Is there a release I can download?
 
-Yes. Published releases include archives with signed checksum manifests for macOS, Linux, and Windows. On macOS and Linux, you can install with the verified release installer or npm; Linux also has `.deb` and `.rpm` packages and a Homebrew cask. Windows releases must be verified manually; there is not yet a native installer or npm package, and the executables are not Authenticode-signed. See [Getting Started](Getting-Started#1-install-the-cli), the README's [release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release), and [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md).
+Yes. Published releases include archives with signed checksum manifests for macOS, Linux, and Windows. On macOS and Linux, you can install with the verified release installer, npm, or a Homebrew cask. Linux also has `.deb` and `.rpm` packages, and macOS has a signed, notarized `.pkg` installer from `v0.5.0`. Windows releases must be verified manually; there is not yet a native installer or npm package, and the executables are not Authenticode-signed. See [Getting Started](Getting-Started#1-install-the-cli), the README's [release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release), and [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md).
+
+### Which agent tools can the skills be installed for?
+
+Claude Code, Codex, GitHub Copilot CLI, and Cursor. `garage skills install` installs the skills only for the tools your project's configuration names. See [Getting Started](Getting-Started#install-the-skills-for-your-agent-tools) and [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md).
+
+### Does `garage web` put my project on the network?
+
+No. It runs only when you start it, listens only on your own machine (`127.0.0.1`), and is read-only. The page needs an access code that `garage web` prints separately from the URL. It stops when you stop the command. See the README's [Capabilities](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#capabilities).
 
 ### Is Builder Garage a hosted service?
 

@@ -25,6 +25,16 @@ install.sh: Go 1.27.4 or later is required, and no go command is on PATH. Instal
 
 **What to do:** Install the Go version it names, make sure `go` is on your `PATH`, then run `./install.sh` again. If you want a published release instead, use the README's [verified release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release); release mode does not need Go.
 
+## `install.sh` says cosign is required
+
+```text
+install.sh: cosign v3 or later is required to verify the release's signature, and it is not on PATH. Install it (https://docs.sigstore.dev/cosign/system_config/installation/), or build from source with ./install.sh from a checkout. Nothing was installed.
+```
+
+**Why:** You ran `install.sh` to install a published release. Before it installs anything, it verifies the release's signature with [cosign](https://docs.sigstore.dev/cosign/system_config/installation/) v3 or later, and it found no `cosign` command. An older cosign is reported in a similar message that names the version it found.
+
+**What to do:** Install cosign v3 or later, then run the installer again. Or install another way: npm and Homebrew don't need cosign; see [Getting Started](Getting-Started#1-install-the-cli).
+
 ## Required configuration values are missing
 
 ```text
@@ -51,7 +61,7 @@ Error: /path/to/your/project/.garage/config.yaml was not changed: these settings
 Error: no configuration at /path/to/your/project/.garage/config.yaml: run "garage init" to create one
 ```
 
-**Why:** The command needs the project's configuration, and the current directory has no `.garage/config.yaml`.
+**Why:** The command needs the project's configuration, and the current directory has no `.garage/config.yaml`. `garage web` reports the same problem after `cannot start local interface:`.
 
 **What to do:** Run the command from the project's root directory, or run `garage init` there to create the configuration.
 
@@ -102,15 +112,51 @@ or:
 GITHUB WAS NOT CONSULTED: gh is not authenticated; run "gh auth login".
 ```
 
-Either is followed, at the end of the report, by:
+or:
+
+```text
+GITHUB WAS NOT CONSULTED: the repository has no origin remote.
+```
+
+Any of these is followed, at the end of the report, by:
 
 ```text
 Error: GitHub was not consulted
 ```
 
-**Why:** `garage status` reads workflow state from GitHub through the [`gh`](https://cli.github.com/) command, which must be installed and authenticated. Without it, `garage status` reports no workflow state at all, because GitHub records are the only authority for it.
+**Why:** `garage status` reads workflow state from GitHub through the [`gh`](https://cli.github.com/) command, which must be installed and authenticated. It finds the GitHub repository from the checkout's `origin` remote. Without them, `garage status` reports no workflow state at all, because GitHub records are the only authority for it.
 
-**What to do:** Install `gh`, or run `gh auth login`, then run `garage status` again.
+**What to do:** Install `gh`, run `gh auth login`, or run the command in a clone whose `origin` is the GitHub repository. Then run `garage status` again.
+
+## The project configuration declares no skill targets
+
+```text
+Error: the project configuration declares no skill targets; add them with "garage init --skill-target HARNESS@VERSION@YYYY-MM-DD"
+```
+
+**Why:** `garage skills install` and `garage skills verify` act only on the agent tools the configuration names, and it names none. A new configuration starts that way.
+
+**What to do:** Add one, for example `garage config add skill-target claude-code`, then run the command again. See [Getting Started](Getting-Started#install-the-skills-for-your-agent-tools).
+
+## Installed skills are not all current
+
+```text
+Error: installed skills are not all current: 8 problem(s) found
+```
+
+**Why:** `garage skills verify` found skills that are not installed, or that differ from the ones this `garage` carries. The report above the error lists each skill and its state, such as `Stale` or `Not installed`. The number varies. Nothing was changed; `verify` is read-only.
+
+**What to do:** Run `garage skills install`. It refuses, without writing anything, to replace a copy you modified or one it didn't install; its report says which. [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md#status) explains each state.
+
+## `garage web` cannot bind its port
+
+```text
+Error: cannot bind 127.0.0.1:8080: listen tcp4 127.0.0.1:8080: bind: address already in use
+```
+
+**Why:** The port given with `--port` is already in use, perhaps by another `garage web`. Each instance serves one project on one port. The wording after the port comes from your operating system and may differ.
+
+**What to do:** Choose another port, or leave out `--port` to let the operating system pick a free one.
 
 ## Unknown command
 
@@ -137,4 +183,4 @@ garage version dev
 
 **Why:** Building from source requires a Go toolchain at the version declared in [`go.mod`](https://github.com/bdonaldharris/builder-garage/blob/main/go.mod), currently Go 1.27.4.
 
-**What to do:** Install that version of Go and build again. Published releases are also available: on macOS and Linux, use the [verified release installer](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release) or npm; on Windows, [download and verify a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#windows-powershell). If the message came from `install.sh`, see [`install.sh` says Go is required](#installsh-says-go-is-required).
+**What to do:** Install that version of Go and build again. Published releases are also available: on macOS and Linux, use the [verified release installer](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release), npm, or Homebrew; on Windows, [download and verify a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#windows-powershell). If the message came from `install.sh`, see [`install.sh` says Go is required](#installsh-says-go-is-required).
