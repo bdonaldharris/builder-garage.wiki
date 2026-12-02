@@ -118,15 +118,21 @@ or:
 GITHUB WAS NOT CONSULTED: the repository has no origin remote.
 ```
 
+or:
+
+```text
+GITHUB WAS NOT CONSULTED: not a supported integrated forge: the origin host gitlab.com is not github.com or the GitHub Enterprise Server host named by GH_HOST.
+```
+
 Any of these is followed, at the end of the report, by:
 
 ```text
 Error: GitHub was not consulted
 ```
 
-**Why:** `garage status` reads workflow state from GitHub through the [`gh`](https://cli.github.com/) command, which must be installed and authenticated. It finds the GitHub repository from the checkout's `origin` remote. Without them, `garage status` reports no workflow state at all, because GitHub records are the only authority for it.
+**Why:** `garage status` reads workflow state from GitHub through the [`gh`](https://cli.github.com/) command, which must be installed and authenticated. It finds the GitHub repository from the checkout's `origin` remote, which must be on `github.com`, or on the GitHub Enterprise Server host that `gh`'s `GH_HOST` environment variable names. Any other host is refused before `gh` runs. Without all of these, `garage status` reports no workflow state at all, because GitHub records are the only authority for it.
 
-**What to do:** Install `gh`, run `gh auth login`, or run the command in a clone whose `origin` is the GitHub repository. Then run `garage status` again.
+**What to do:** Install `gh`, run `gh auth login`, or run the command in a clone whose `origin` is the GitHub repository. For GitHub Enterprise Server, set `GH_HOST` to its host. Then run `garage status` again. A project on another forge can't use `garage status`; see [Operating environments](https://github.com/bdonaldharris/builder-garage/blob/main/docs/operating-environments.md).
 
 ## The project configuration declares no skill targets
 

@@ -25,11 +25,11 @@ Other ways to install a release on macOS and Linux:
 - **The verified release installer**, `install.sh`, which checks the release's signature and checksum before it installs anything. See the README's [release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release).
 - **Homebrew**, from Builder Garage's tap. Use the full cask name, `bdonaldharris/tap/garage`; homebrew/core has an unrelated formula also called `garage`. See [Homebrew](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#homebrew-macos-and-linux).
 - **On Linux, a `.deb` or `.rpm` package.** See [Linux packages](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#linux-packages).
-- **On macOS, a signed, notarized `.pkg` installer**, from `v0.5.0`. See [macOS installer packages](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#macos-installer-packages).
+- **On macOS, a signed, notarized `.pkg` installer**, from `v0.5.1`. See [macOS installer packages](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#macos-installer-packages).
 
 Use one installation method at a time, so that only one `garage` is on your `PATH`.
 
-**On Windows**, download and verify a release as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#windows-powershell). Windows executables are not yet Authenticode-signed, and there is no native installer or npm package yet.
+**On Windows**, download and verify a release as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#windows-powershell). Windows executables are not yet Authenticode-signed. There is no Windows installer, and npm does not offer Windows yet.
 
 ### Build from source
 
@@ -155,14 +155,23 @@ garage skills verify
 
 `garage skills verify` checks the installed skills without changing anything. The skills are installed in your agent tool's own skills directory, for your user account, not inside the project. See [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md).
 
+To also give your agents a technology manual, adopt it before you install. `garage` carries manuals for ASP.NET Core, .NET, FastAPI, Go, JavaScript, Next.js, Python, React, and TypeScript; see [Manuals](https://github.com/bdonaldharris/builder-garage/blob/main/manuals/README.md). For example:
+
+```sh
+garage config add manual go
+garage skills install
+```
+
 The skills read your configuration through `garage config validate`, so an agent needs `garage` on its `PATH`. The installer in step 1 puts it there.
 
 ### Other commands
 
-- `garage status 48` shows the workflow status of issue or pull request #48, read from GitHub. It needs the [`gh`](https://cli.github.com/) command, installed and authenticated. See [Workflow status](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#workflow-status).
+- `garage status 48` shows the workflow status of issue or pull request #48, read from GitHub. It needs the [`gh`](https://cli.github.com/) command, installed and authenticated, and a project whose `origin` remote is on GitHub. See [Workflow status](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#workflow-status).
 - `garage record` and `garage history list` write and read a private, local note of workflow events. See [Local workflow history](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#local-workflow-history).
-- `garage web` starts a read-only view of the project in your browser, on your own machine only. It prints a local URL and a separate access code; `garage web --open` opens the page for you. Stop it with Ctrl+C.
+- `garage web` starts a view of the project in your browser, on your own machine only. It shows the project's configuration, skills, workflow status, and recorded activity. It prints a local URL and a separate access code; `garage web --open` opens the page for you. Stop it with Ctrl+C. Its Configuration view can make the same changes as `garage config`: it shows a preview, and writes only `.garage/config.yaml`, only after you confirm.
 - `garage update check` reports whether a newer release exists, and how to update. It installs nothing.
+
+Builder Garage is built for Git projects hosted on GitHub. Configuration and skill installation work anywhere, but the workflows that write a record need a GitHub issue or pull request. See [Operating environments](https://github.com/bdonaldharris/builder-garage/blob/main/docs/operating-environments.md).
 
 ### Contributing to Builder Garage itself
 

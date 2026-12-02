@@ -14,11 +14,13 @@ This wiki is the community's place for practical help: getting started, answers 
 
 Builder Garage is at its **foundation stage**. Today it provides:
 
-- **Engineering skills.** Reusable procedures for discovery, project and prompt authoring, implementation readiness, implementation, independent review, pull-request integration, and issue authoring. They live in [`skills/`](https://github.com/bdonaldharris/builder-garage/tree/main/skills).
+- **Engineering skills.** Reusable procedures for discovery, project and prompt authoring, implementation readiness, implementation, independent review, pull-request integration, issue authoring, and explaining what was built. They live in [`skills/`](https://github.com/bdonaldharris/builder-garage/tree/main/skills).
 - **An operating model and review contract** that those skills implement. See the [README](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#operating-model).
-- **The `garage` command-line tool.** It creates, upgrades, validates, shows, and changes a project's configuration in `.garage/config.yaml`; installs and verifies skills and adopted manuals; records and reads private, local workflow events; shows issue or pull-request status from GitHub; serves a read-only view of the project on your own machine when you start it; and checks for a newer release when asked. The README's [Capabilities](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#capabilities) table lists each command.
+- **The `garage` command-line tool.** It creates, upgrades, validates, shows, and changes a project's configuration in `.garage/config.yaml`; installs and verifies skills and adopted manuals; records and reads private, local workflow events; shows issue or pull-request status from GitHub; serves a view of the project on your own machine when you start it, where you can also change its configuration; and checks for a newer release when asked. The README's [Capabilities](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#capabilities) table lists each command.
 
-The CLI does not yet run workflows, configure agents, connect to AI providers, load plugins, or provide remote services. Published releases include archives with signed checksum manifests for macOS, Linux, and Windows. On macOS and Linux, you can also install with the verified release installer, npm, or a Homebrew cask. Linux additionally has `.deb` and `.rpm` packages, and macOS has a signed, notarized `.pkg` installer. Windows does not yet have a native installer or npm package. See the README's [release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release) and [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
+The CLI does not yet run workflows, configure agents, connect to AI providers, load plugins, or provide remote services. Published releases include archives with signed checksum manifests for macOS, Linux, and Windows. On macOS and Linux, you can also install with the verified release installer, npm, or a Homebrew cask. Linux additionally has `.deb` and `.rpm` packages, and macOS has a signed, notarized `.pkg` installer. Windows has no installer, and npm does not offer Windows yet. See the README's [release installation instructions](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#install-a-release) and [current limitations](https://github.com/bdonaldharris/builder-garage/blob/main/README.md#current-limitations).
+
+Builder Garage is built for Git projects hosted on GitHub. On another forge, or without a remote, only part of it works; see [Operating environments](https://github.com/bdonaldharris/builder-garage/blob/main/docs/operating-environments.md).
 
 ## Start here
 
@@ -39,6 +41,7 @@ The CLI does not yet run workflows, configure agents, connect to AI providers, l
 | Who decides what | [GOVERNANCE.md](https://github.com/bdonaldharris/builder-garage/blob/main/GOVERNANCE.md) |
 | Architectural direction and decisions | [docs/architecture.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/architecture.md) and [ADRs](https://github.com/bdonaldharris/builder-garage/tree/main/docs/adr) |
 | Engineering principles and project history | [docs/principles.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/principles.md) and [docs/history.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/history.md) |
+| What works on GitHub, on another forge, and without a remote | [Operating environments](https://github.com/bdonaldharris/builder-garage/blob/main/docs/operating-environments.md) |
 | Engineering skills | [`skills/`](https://github.com/bdonaldharris/builder-garage/tree/main/skills) |
 | Reporting a vulnerability | [SECURITY.md](https://github.com/bdonaldharris/builder-garage/blob/main/SECURITY.md). Report privately, never in a public issue or on this wiki. |
 
