@@ -27,7 +27,7 @@ Other ways to install a release on macOS and Linux:
 - **On Linux, a `.deb` or `.rpm` package.** See [Linux packages](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#linux-packages).
 - **On macOS, a signed, notarized `.pkg` installer**, from `v0.5.1`. See [macOS installer packages](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#macos-installer-packages).
 
-Use one installation method at a time, so that only one `garage` is on your `PATH`.
+Use one installation method at a time, so that only one `garage` is on your `PATH`. When more than one is installed, `PATH` order decides which one runs; see [Troubleshooting](Troubleshooting#garage-version-reports-an-unexpected-version).
 
 **On Windows**, download and verify a release as described in [Verifying a release](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#windows-powershell). Windows executables are not yet Authenticode-signed. There is no Windows installer, and npm does not offer Windows yet.
 
@@ -42,7 +42,7 @@ cd builder-garage
 garage version
 ```
 
-This builds with Go and installs `garage` in `~/.local/bin`; use `--install-dir PATH` to choose another location. It never edits shell startup files or `PATH`, and reports how to add the install directory if needed. Re-run `./install.sh` after `git pull` to upgrade. It doesn't install the engineering skills; install those per project, later.
+This builds with Go and installs `garage` in `~/.local/bin`; use `--install-dir PATH` to choose another location. It never edits shell startup files or `PATH`, and reports how to add the install directory if needed. Re-run `./install.sh` after `git pull` to upgrade. On a first install, if the new `garage` would run instead of one you already installed another way, such as with Homebrew or npm, it stops and installs nothing; see [Troubleshooting](Troubleshooting#installsh-says-it-would-shadow-an-existing-garage-installation). It doesn't install the engineering skills; install those per project, later.
 
 On Windows, or to build by hand, run `go build ./cmd/garage` in the clone. This produces `garage.exe` in the repository root; put it somewhere on your `PATH`.
 
@@ -145,7 +145,7 @@ Builder Garage's engineering workflows are used through its [skills](https://git
 
 ### Install the skills for your agent tools
 
-`garage skills install` installs the skills for the agent tools your configuration names. A new configuration names none, so add one first. The supported tools are `claude-code`, `codex`, `copilot-cli`, and `cursor`:
+`garage skills install` installs the skills for the agent tools your configuration names. A new configuration names none, so add one first. The supported tools are `claude-code`, `codex`, `copilot-cli`, `cursor`, and `warp-desktop`. You can add more than one:
 
 ```sh
 garage config add skill-target claude-code

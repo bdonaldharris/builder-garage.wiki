@@ -20,7 +20,7 @@ Yes. Published releases include archives with signed checksum manifests for macO
 
 ### Which agent tools can the skills be installed for?
 
-Claude Code, Codex, GitHub Copilot CLI, and Cursor. `garage skills install` installs the skills only for the tools your project's configuration names. See [Getting Started](Getting-Started#install-the-skills-for-your-agent-tools) and [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md).
+Claude Code, Codex, GitHub Copilot CLI, Cursor, and Warp desktop. `garage skills install` installs the skills only for the tools your project's configuration names, and several can be installed side by side. Warp desktop is reported as `Unverified`, because Garage can't yet determine its installed version; installation still proceeds. See [Getting Started](Getting-Started#install-the-skills-for-your-agent-tools) and [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md).
 
 ### Which manuals are there?
 

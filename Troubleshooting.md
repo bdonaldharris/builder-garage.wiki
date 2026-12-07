@@ -35,6 +35,48 @@ install.sh: cosign v3 or later is required to verify the release's signature, an
 
 **What to do:** Install cosign v3 or later, then run the installer again. Or install another way: npm and Homebrew don't need cosign; see [Getting Started](Getting-Started#1-install-the-cli).
 
+## `install.sh` says it would shadow an existing garage installation
+
+```text
+install.sh: source build would shadow an existing garage installation.
+
+  Installing to: /home/you/.local/bin
+  Shadowed binary: /home/linuxbrew/.linuxbrew/bin/garage
+
+  To proceed anyway: install.sh --allow-shadow
+  To install elsewhere: install.sh --install-dir PATH
+
+Nothing was installed.
+```
+
+**Why:** Another `garage` is already installed, for example with Homebrew or npm, and the install directory comes before it on your `PATH`. Installing there would make the new `garage` run instead of the existing one. The paths shown are an example.
+
+**What to do:** Use one installation method at a time: remove the other installation first, or keep it and don't run `install.sh`. To keep both on purpose, pass `--allow-shadow`, or choose a directory with `--install-dir PATH`. See [`garage version` reports an unexpected version](#garage-version-reports-an-unexpected-version).
+
+## `garage version` reports an unexpected version
+
+**Why:** More than one `garage` is probably installed, and `PATH` order decides which one runs. A source build in `~/.local/bin` usually comes before a Homebrew or npm installation.
+
+**What to do:** List every `garage` on your `PATH`, in the order your shell finds them:
+
+```sh
+type -a garage          # macOS and Linux
+where.exe garage        # Windows
+```
+
+Then remove the one you don't want, or run the one you do want by its full path. [Unexpected version after installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/release-verification.md#unexpected-version-after-installation) lists the options.
+
+## A configuration value looks like a placeholder
+
+```text
+Error: invalid configuration:
+  - project.authorities.workflow_owner (E8).role: "ROLE" looks like a placeholder, not an actual name; nothing was written
+```
+
+**Why:** The Workflow Owner, change acceptor, and product-intent acceptor must each name an actual role or person. A placeholder such as `ROLE` is refused by `garage init` and by `garage config set`, whose message starts `was not changed: the result would not be a valid configuration`.
+
+**What to do:** Give the real role or person, for example `--workflow-owner "lead maintainer"`.
+
 ## Required configuration values are missing
 
 ```text
@@ -153,6 +195,8 @@ Error: installed skills are not all current: 8 problem(s) found
 **Why:** `garage skills verify` found skills that are not installed, or that differ from the ones this `garage` carries. The report above the error lists each skill and its state, such as `Stale` or `Not installed`. The number varies. Nothing was changed; `verify` is read-only.
 
 **What to do:** Run `garage skills install`. It refuses, without writing anything, to replace a copy you modified or one it didn't install; its report says which. [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md#status) explains each state.
+
+A line that starts `coexisting:` is not a problem. It means another agent tool has an identical copy that Garage installed, which is expected when you install for several tools.
 
 ## `garage web` cannot bind its port
 
