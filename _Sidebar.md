@@ -4,6 +4,7 @@
 - [FAQ](FAQ)
 - [Troubleshooting](Troubleshooting)
 - [Contributing to the Wiki](Contributing-to-the-Wiki)
+- [Discussions](https://github.com/bdonaldharris/builder-garage/discussions)
 
 **Authoritative docs**
 

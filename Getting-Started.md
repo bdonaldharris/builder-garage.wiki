@@ -175,4 +175,6 @@ Builder Garage is built for Git projects hosted on GitHub. Configuration and ski
 
 ### Contributing to Builder Garage itself
 
+Work on the Builder Garage repository with `garage` `v0.8.0` or later, and reinstall the skills from it. Earlier releases can't read the repository's own configuration. See [Minimum garage version](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md#minimum-garage-version).
+
 Start with [Your first contribution](https://github.com/bdonaldharris/builder-garage/blob/main/docs/first-contribution.md). It walks through one change, from finding a [`good first issue`](https://github.com/bdonaldharris/builder-garage/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) to opening a pull request. [CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md) is the authoritative process.

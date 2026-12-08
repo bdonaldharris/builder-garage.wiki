@@ -33,4 +33,4 @@ A proposed change to any of them goes through [CONTRIBUTING.md](https://github.c
 
 ## Security
 
-Never report a vulnerability in an issue or on this wiki. Follow [SECURITY.md](https://github.com/bdonaldharris/builder-garage/blob/main/SECURITY.md).
+Never report a vulnerability in an issue, in a discussion, or on this wiki. Follow [SECURITY.md](https://github.com/bdonaldharris/builder-garage/blob/main/SECURITY.md).

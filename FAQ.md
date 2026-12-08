@@ -74,13 +74,24 @@ In the canonical [skills](https://github.com/bdonaldharris/builder-garage/tree/m
 
 Start with [Your first contribution](https://github.com/bdonaldharris/builder-garage/blob/main/docs/first-contribution.md), a walkthrough of one change from finding an issue to an open pull request. Issues labelled [`good first issue`](https://github.com/bdonaldharris/builder-garage/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22) and [`help wanted`](https://github.com/bdonaldharris/builder-garage/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22help%20wanted%22) are open for contributors. Ask on the issue before starting work. [CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md) is the authoritative process, and substantive changes start from an [issue](https://github.com/bdonaldharris/builder-garage/issues/new/choose).
 
+### Where do I ask a question, suggest an idea, or report a possible bug?
+
+In [GitHub Discussions](https://github.com/bdonaldharris/builder-garage/discussions). Anyone can start a discussion:
+
+- **[Questions](https://github.com/bdonaldharris/builder-garage/discussions/categories/questions):** using, configuring, adopting, or troubleshooting Builder Garage.
+- **[Suggestions](https://github.com/bdonaldharris/builder-garage/discussions/categories/suggestions):** a feature idea, an improvement, or usability feedback.
+- **[Explorations](https://github.com/bdonaldharris/builder-garage/discussions/categories/explorations):** a research observation, an emerging practice, or an experimental concept.
+- **[Bugs](https://github.com/bdonaldharris/builder-garage/discussions/categories/bugs):** a suspected defect or unexpected behavior.
+
+Search the existing discussions and issues first. A discussion is an observation, not a decision: it doesn't authorize a change. A change starts from an issue, and the Workflow Owner decides whether a discussion becomes one. Never report a security vulnerability in a discussion. See [CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md#suggestions-explorations-defects-and-questions).
+
 ### How do I suggest something for this wiki?
 
 See [Contributing to the Wiki](Contributing-to-the-Wiki).
 
 ### How do I report a security problem?
 
-Privately, as described in [SECURITY.md](https://github.com/bdonaldharris/builder-garage/blob/main/SECURITY.md). Don't report vulnerabilities in a public issue or on this wiki.
+Privately, as described in [SECURITY.md](https://github.com/bdonaldharris/builder-garage/blob/main/SECURITY.md). Don't report vulnerabilities in a public issue, in a discussion, or on this wiki.
 
 ### What license is Builder Garage under?
 

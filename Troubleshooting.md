@@ -2,7 +2,7 @@
 
 This page covers messages you may see when installing, building, or running the `garage` CLI. Each entry describes behavior of the current CLI. Entries run `garage` by name. If it isn't on your `PATH`, use the path to your executable; see [Getting Started](Getting-Started#2-check-that-it-works).
 
-If your problem isn't listed, [open an issue](https://github.com/bdonaldharris/builder-garage/issues/new/choose). Report security problems privately as described in [SECURITY.md](https://github.com/bdonaldharris/builder-garage/blob/main/SECURITY.md), not in an issue.
+If your problem isn't listed, ask in the [Questions](https://github.com/bdonaldharris/builder-garage/discussions/categories/questions) discussion category, or report unexpected behavior in [Bugs](https://github.com/bdonaldharris/builder-garage/discussions/categories/bugs). Search the existing discussions and issues first. Report security problems privately as described in [SECURITY.md](https://github.com/bdonaldharris/builder-garage/blob/main/SECURITY.md), never in a discussion or an issue.
 
 ## `install.sh` says the install directory is not on your PATH
 

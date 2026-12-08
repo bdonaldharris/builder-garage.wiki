@@ -31,6 +31,8 @@ Builder Garage is built for Git projects hosted on GitHub. On another forge, or 
 | [Troubleshooting](Troubleshooting) | Messages you may see and what to do about them |
 | [Contributing to the Wiki](Contributing-to-the-Wiki) | How to suggest or request wiki content |
 
+Have a question, an idea, or a possible bug to report? Start a discussion in [GitHub Discussions](https://github.com/bdonaldharris/builder-garage/discussions). The [FAQ](FAQ#where-do-i-ask-a-question-suggest-an-idea-or-report-a-possible-bug) says which category to use.
+
 ## Authoritative documentation
 
 | Topic | Where it lives |
@@ -43,6 +45,7 @@ Builder Garage is built for Git projects hosted on GitHub. On another forge, or 
 | Engineering principles and project history | [docs/principles.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/principles.md) and [docs/history.md](https://github.com/bdonaldharris/builder-garage/blob/main/docs/history.md) |
 | What works on GitHub, on another forge, and without a remote | [Operating environments](https://github.com/bdonaldharris/builder-garage/blob/main/docs/operating-environments.md) |
 | Engineering skills | [`skills/`](https://github.com/bdonaldharris/builder-garage/tree/main/skills) |
+| Questions, suggestions, and suspected defects | [CONTRIBUTING.md: Suggestions, explorations, defects, and questions](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md#suggestions-explorations-defects-and-questions) |
 | Reporting a vulnerability | [SECURITY.md](https://github.com/bdonaldharris/builder-garage/blob/main/SECURITY.md). Report privately, never in a public issue or on this wiki. |
 
 ## Future content
