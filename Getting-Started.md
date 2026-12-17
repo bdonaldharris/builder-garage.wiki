@@ -145,7 +145,7 @@ Builder Garage's engineering workflows are used through its [skills](https://git
 
 ### Install the skills for your agent tools
 
-`garage skills install` installs the skills for the agent tools your configuration names. A new configuration names none, so add one first. The supported tools are `claude-code`, `codex`, `copilot-cli`, `cursor`, and `warp-desktop`. You can add more than one:
+`garage skills install` installs the skills for the agent tools your configuration names. A new configuration names none, so add one first. The supported tools are `claude-code`, `codex`, `copilot-cli`, `cursor`, `warp-desktop`, and `copilot-app`. You can add more than one:
 
 ```sh
 garage config add skill-target claude-code
@@ -153,7 +153,7 @@ garage skills install
 garage skills verify
 ```
 
-`garage skills verify` checks the installed skills without changing anything. The skills are installed in your agent tool's own skills directory, for your user account, not inside the project. See [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md).
+`garage skills verify` checks the installed skills without changing anything. The skills are installed in your agent tool's own skills directory, for your user account, not inside the project. The one exception is `copilot-app`, the GitHub Copilot app: it reads skills from the repository, so they are installed in the project's `.github/skills` directory. Garage writes the files there; it never commits them. See [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md).
 
 To also give your agents a technology manual, adopt it before you install. `garage` carries manuals for ASP.NET Core, .NET, FastAPI, Go, JavaScript, Next.js, Python, React, and TypeScript; see [Manuals](https://github.com/bdonaldharris/builder-garage/blob/main/manuals/README.md). For example:
 

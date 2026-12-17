@@ -20,7 +20,7 @@ Yes. Published releases include archives with signed checksum manifests for macO
 
 ### Which agent tools can the skills be installed for?
 
-Claude Code, Codex, GitHub Copilot CLI, Cursor, and Warp desktop. `garage skills install` installs the skills only for the tools your project's configuration names, and several can be installed side by side. Warp desktop is reported as `Unverified`, because Garage can't yet determine its installed version; installation still proceeds. See [Getting Started](Getting-Started#install-the-skills-for-your-agent-tools) and [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md).
+Claude Code, Codex, GitHub Copilot CLI, Cursor, Warp desktop, and the GitHub Copilot app. `garage skills install` installs the skills only for the tools your project's configuration names, and several can be installed side by side. For the GitHub Copilot app, the skills go in the project's `.github/skills` directory; for the others, in the tool's own directory for your user account. Warp desktop and the GitHub Copilot app are reported as `Unverified`, because Garage can't determine their installed version; installation still proceeds. See [Getting Started](Getting-Started#install-the-skills-for-your-agent-tools) and [Skill installation](https://github.com/bdonaldharris/builder-garage/blob/main/docs/skill-installation.md).
 
 ### Which manuals are there?
 
@@ -83,7 +83,7 @@ In [GitHub Discussions](https://github.com/bdonaldharris/builder-garage/discussi
 - **[Explorations](https://github.com/bdonaldharris/builder-garage/discussions/categories/explorations):** a research observation, an emerging practice, or an experimental concept.
 - **[Bugs](https://github.com/bdonaldharris/builder-garage/discussions/categories/bugs):** a suspected defect or unexpected behavior.
 
-Search the existing discussions and issues first. A discussion is an observation, not a decision: it doesn't authorize a change. A change starts from an issue, and the Workflow Owner decides whether a discussion becomes one. Never report a security vulnerability in a discussion. See [CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md#suggestions-explorations-defects-and-questions).
+Search the existing discussions and issues first. A discussion is an observation, not a decision: it doesn't authorize a change. A change starts from an issue, and the Workflow Owner decides whether a discussion becomes one. A discussion's label, or its being closed, reflects the decision recorded in it. To ask for a closed discussion to be reconsidered, start a new one that links it and says what changed. Never report a security vulnerability in a discussion. See [CONTRIBUTING.md](https://github.com/bdonaldharris/builder-garage/blob/main/CONTRIBUTING.md#suggestions-explorations-defects-and-questions).
 
 ### How do I suggest something for this wiki?
 
